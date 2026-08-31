@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Analyse your assessment task</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+       font-size:16px;line-height:1.65;color:#334155;padding:2px}
+  .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  .prog{display:flex;gap:6px;margin:0 0 14px}
+  .prog button{flex:1 1 0;background:#fff;border:1px solid #e2e8f0;border-top:4px solid #e2e8f0;border-radius:3px;
+    padding:7px 6px 6px;font:inherit;font-size:12.5px;color:#64748b;cursor:pointer;text-align:left}
+  .prog button:hover{border-color:#cbd5e1}
+  .prog button .n{display:block;font-size:15px;font-weight:700;color:#94a3b8;line-height:1.2}
+  .prog button[aria-current="step"]{border-color:#0f172a;color:#0f172a}
+  .prog button[aria-current="step"] .n{color:#0f172a}
+  .prog button.done .n:after{content:" \2713";font-size:11px;font-weight:400}
+  .prog button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+
+  .panel{border:1px solid #e2e8f0;border-top:4px solid #0f172a;border-radius:3px;background:#fff;overflow:hidden}
+  .phead{padding:13px 18px;background:#0f172a}
+  .phead h1{margin:0 0 2px;font-size:17px;color:#fff;font-weight:600;line-height:1.35}
+  .phead p{margin:0;font-size:13.5px;color:rgba(255,255,255,.85)}
+  .pbody{padding:16px 18px}
+
+  .lead{font-size:16px;line-height:1.7;color:#334155;margin:0 0 14px}
+  .q{font-size:16px;line-height:1.6;color:#0f172a;margin:0 0 4px;font-weight:600}
+  .hint{font-size:13.5px;color:#64748b;margin:0 0 5px;line-height:1.6}
+  .frame{font-size:16.5px;line-height:2.5;color:#0f172a;margin:0 0 6px}
+  .frame .t{color:#334155}
+  input.blank{font:inherit;font-size:16px;color:#0f172a;background:#f8fafc;border:none;border-bottom:2px solid #cbd5e1;
+    border-radius:2px 2px 0 0;padding:3px 7px;min-width:90px;max-width:100%}
+  input.blank.w-m{width:190px} input.blank.w-l{width:270px}
+  textarea.blanka{display:block;width:100%;font:inherit;font-size:16px;line-height:1.6;color:#0f172a;background:#f8fafc;
+    border:none;border-bottom:2px solid #cbd5e1;border-radius:2px 2px 0 0;padding:8px 10px;margin:0 0 16px;resize:none;
+    overflow:hidden;min-height:54px}
+  input.blank:focus,textarea.blanka:focus{outline:none;border-bottom-color:#0f172a;background:#fff}
+  input.blank:focus-visible,textarea.blanka:focus-visible{outline:2px solid #1d4ed8;outline-offset:1px}
+  hr.div{border:none;border-top:1px solid #e2e8f0;margin:20px 0 18px}
+
+  details.eg{border:1px solid #cbd5e1;border-radius:3px;margin:14px 0 0;background:#fff}
+  details.eg>summary{padding:9px 13px;cursor:pointer;font-size:14px;color:#0f172a;list-style:none;display:flex;align-items:center;gap:8px}
+  details.eg>summary::-webkit-details-marker{display:none}
+  details.eg>summary:before{content:"+";width:17px;height:17px;line-height:16px;text-align:center;border:1px solid #94a3b8;
+    border-radius:3px;font-size:13px;color:#475569;flex:none}
+  details.eg[open]>summary:before{content:"\2013"}
+  details.eg>summary:focus-visible{outline:3px solid #1d4ed8;outline-offset:-3px}
+  .egbody{padding:13px 15px 14px;font-size:15px;line-height:1.75;color:#334155;border-top:1px solid #e2e8f0}
+  .egbody .src{font-size:13px;color:#64748b;margin:0 0 9px}
+  .egbody .said{border-left:3px solid #cbd5e1;padding-left:14px;margin:0 0 10px}
+  .egbody .said:last-child{margin:0}
+  .egbody em{font-style:normal;font-weight:600;background:#fef3c7;padding:1px 4px;border-radius:2px}
+
+  .nav{display:flex;gap:8px;margin:18px 0 0;align-items:center;flex-wrap:wrap}
+  .btn{font:inherit;font-size:15px;padding:9px 17px;border-radius:3px;cursor:pointer;border:1px solid #0f172a;background:#0f172a;color:#fff}
+  .btn.ghost{background:#fff;color:#0f172a}
+  .btn.quiet{background:#fff;color:#475569;border-color:#cbd5e1;font-size:14px;padding:7px 13px}
+  .btn:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+  .spacer{flex:1 1 auto}
+
+  .sent{font-size:18px;line-height:1.75;color:#0f172a;background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid #0f172a;
+    border-radius:3px;padding:15px 18px;margin:0 0 18px}
+  .sent .miss{color:#94a3b8;font-style:italic;font-size:15px;display:block;margin-top:8px}
+  .ans{border:1px solid #e2e8f0;border-radius:3px;padding:0;margin:0 0 8px;background:#fff}
+  .ans button{display:block;width:100%;text-align:left;background:none;border:none;font:inherit;padding:11px 14px;cursor:pointer;border-radius:3px}
+  .ans button:hover{background:#f8fafc}
+  .ans button:focus-visible{outline:3px solid #1d4ed8;outline-offset:-3px}
+  .ans .k{display:block;font-size:12.5px;color:#64748b;margin:0 0 3px}
+  .ans .v{display:block;font-size:15.5px;color:#0f172a;line-height:1.6}
+  .ans .v.empty{color:#94a3b8;font-style:italic}
+  .ans .edit{float:right;font-size:12.5px;color:#1d4ed8}
+  .todo{border:1px solid #e2e8f0;border-left:3px solid #0f172a;border-radius:3px;background:#f8fafc;padding:12px 15px;margin:14px 0 0}
+  .todo p{margin:0 0 5px;font-size:12.5px;color:#0f172a;font-weight:700}
+  .todo ul{margin:0;padding-left:19px;font-size:15px;line-height:1.7}
+  .note{font-size:13.5px;color:#64748b;line-height:1.7;margin:14px 0 0}
+  .ntc{border:1px solid #e2e8f0;border-left:3px solid #0f172a;border-radius:3px;background:#f8fafc;padding:12px 15px;
+    margin:16px 0 0;font-size:15px;line-height:1.75;color:#334155}
+  .ntc strong{color:#0f172a}
+  .flag{font-size:14.5px;color:#0f172a;background:#fef3c7;border-radius:3px;padding:9px 12px;margin:10px 0 0;line-height:1.6}
+  @media (max-width:430px){
+    .frame{line-height:2.3}
+    input.blank.w-l,input.blank.w-m{width:100%;display:block;margin:4px 0}
+    .prog button{font-size:0;padding:7px 4px 6px}
+    .prog button .n{font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="prog" aria-label="Progress" id="prog"></nav>
+
+<section class="panel" id="panel">
+  <div class="phead"><h1 id="ptitle"></h1><p id="psub"></p></div>
+  <div class="pbody" id="pbody"></div>
+</section>
+
+<p class="note">Nothing you type here is sent anywhere. It stays in this browser, so copy or download your answers before you close the tab.</p>
+<div class="vh" role="status" aria-live="polite" id="say"></div>
+
+<script>
+(function(){
+  "use strict";
+  var ACC=["#9a3412","#a16207","#3f6212"];
+  var F={type:"",length:"",verbs:"",scope:"",sources:"",words:"",bands:"",unsure:"",also:"",alsowhy:""};
+  var cur=0, $=function(i){return document.getElementById(i);};
+
+  var STEPS=[
+    {short:"The task", title:"What is the task?",
+     sub:"Straight off the brief. Read, do not work anything out."},
+    {short:"The criteria", title:"What do the criteria emphasise?",
+     sub:"Open the marking criteria or rubric for this one."},
+    {short:"What I do not know", title:"What do I still not know?",
+     sub:"One sentence. It is the most useful thing here."},
+    {short:"Together", title:"Everything you noticed", sub:"In one place, for the first time."}
+  ];
+
+  function load(){try{var r=localStorage.getItem("aat3");if(r){var o=JSON.parse(r);for(var k in F)if(o[k]!==undefined)F[k]=o[k];}}catch(e){}}
+  function save(){try{localStorage.setItem("aat3",JSON.stringify(F));}catch(e){}}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function say(m){$("say").textContent=m;}
+  function done(i){var g=[["type","length","verbs","scope","sources"],["words","bands"],["unsure","also"]][i];
+    if(!g)return false;for(var j=0;j<g.length;j++)if(F[g[j]].trim())return true;return false;}
+
+  function renderProg(){
+    var h="";
+    for(var i=0;i<STEPS.length;i++){
+      var on=(i===cur), d=(i<3&&done(i));
+      h+='<button type="button" data-go="'+i+'" class="'+(d?"done":"")+'"'+(on?' aria-current="step"':'')+
+         (on&&i<3?' style="border-top-color:'+ACC[i]+'"':'')+'><span class="n">'+(i<3?(i+1):"\u2713")+'</span>'+esc(STEPS[i].short)+'</button>';
+    }
+    $("prog").innerHTML=h;
+  }
+  function inp(id,w,lab){return '<input class="blank '+w+'" id="'+id+'" type="text" aria-label="'+esc(lab)+'" autocomplete="off" />';}
+  function ta(id,lab,r){return '<textarea class="blanka" id="'+id+'" aria-label="'+esc(lab)+'" rows="'+(r||2)+'"></textarea>';}
+
+  function body(i){
+    var h="";
+    if(i===0){
+      h+='<p class="lead">Four things, all read straight off your brief. None of this asks you to work anything out. If the brief does not say, write <strong>not stated</strong> or what you think applies, because what a brief leaves out is often what catches people.</p>';
+      h+='<p class="frame"><span class="t">This is a</span> '+inp("type","w-m","Type of thing I am producing")+
+         ' <span class="t">of</span> '+inp("length","w-m","Length")+'<span class="t">.</span></p>';
+      h+='<hr class="div" />';
+      h+='<p class="q">The instruction words are</p>';
+      h+='<p class="hint">The verbs telling you what to do. Discuss, compare, evaluate, reflect, and so on.</p>';
+      h+=ta("verbs","The instruction words are",2);
+      h+='<p class="q">Who or what am I writing about, and where or when does it apply?</p>';
+      h+='<p class="hint">The topic, and anything that narrows it: a group, a place, a period, a setting.</p>';
+      h+=ta("scope","Who or what I am writing about, and where or when it applies",3);
+      h+='<p class="q">What kind of sources or evidence do I have to use?</p>';
+      h+='<p class="hint">Course readings, peer-reviewed articles, a set text, your own practice, data.</p>';
+      h+=ta("sources","What kind of sources or evidence I have to use",2);
+      h+='<div class="ntc"><strong>What you are not being asked.</strong> Nothing here asks what your task type demands, or how it should be structured. That is real knowledge and you are not expected to have it yet. It is one of the things the discussion afterwards is for.</div>';
+      h+='<details class="eg"><summary>See an example</summary><div class="egbody">'+
+         '<p class="src">A critical comparison essay in an education paper.</p>'+
+         '<p class="said">This is a <em>critical comparison essay</em> of <em>1500 to 1800 words</em>.</p>'+
+         '<p class="said">The instruction words are <em>compare, critically evaluate</em>.</p>'+
+         '<p class="said">Who or what, and where or when: <em>two articles on Kaupapa M\u0101ori approaches in education, in Aotearoa, concerning M\u0101ori students and their communities, schools and teachers</em>.</p>'+
+         '<p class="said">Sources: <em>two articles I choose, plus the wider research literature</em>.</p>'+
+         '</div></details>';
+    } else if(i===1){
+      h+='<p class="lead">You need the marking criteria or rubric open. If you cannot find them, that is worth knowing now rather than later, and it is a fair thing to email your lecturer about.</p>';
+      h+='<p class="q">Reading the criteria, the words that come up most are</p>';
+      h+='<p class="hint">Words repeating across criteria are what is being marked.</p>';
+      h+=ta("words","The words that come up most in the criteria",2);
+      h+='<p class="q">Pick any row and read it across, from the top grade to the bottom. The difference between the top band and the middle one seems to be</p>';
+      h+='<p class="hint">Any row will do. The pattern is the same in all of them.</p>';
+      h+=ta("bands","The difference between the top band and the middle one",3);
+      h+='<div class="ntc"><strong>One thing to look for, and not solve.</strong> Compare what the task asks for with the words you just wrote down. If the task wants something the criteria never mention, that is worth carrying into the discussion. You do not have to work out what it means here.</div>';
+      h+='<details class="eg"><summary>See an example</summary><div class="egbody">'+
+         '<p class="src">From the same education paper.</p>'+
+         '<p class="said">The words that come up most are <em>understanding, knowledge, critical, insight, accuracy</em>.</p>'+
+         '<p class="said">The difference between the top band and the middle one: <em>the top says critical, insightful understanding where the middle says good understanding, and depth of knowledge where the middle says good knowledge</em>.</p>'+
+         '</div></details>';
+    } else if(i===2){
+      h+='<p class="lead">Marking criteria never contain the whole standard. Some of what your lecturer wants was never written down anywhere, so being unsure is information rather than failure. Naming it precisely turns a vague stuck feeling into a question somebody can answer in a line.</p>';
+      h+='<p class="q">I still do not know</p>';
+      h+=ta("unsure","I still do not know",3);
+      h+='<hr class="div" />';
+      h+='<p class="q">I also think it wants <span style="font-weight:400;color:#64748b">(optional)</span></p>';
+      h+='<p class="hint">Anything you know from outside the documents: something your lecturer said in class, or what was rewarded last time. That is often the part of the standard nobody wrote down. Skip it if there is nothing.</p>';
+      h+=ta("also","I also think it wants",2);
+      h+='<p class="q" style="font-size:15px">because</p>';
+      h+=ta("alsowhy","Because",2);
+      h+='<details class="eg"><summary>See an example</summary><div class="egbody">'+
+         '<p class="said">I still do not know <em>where the comparison between the two articles is actually assessed, since the task requires it and the criteria headings do not mention it</em>.</p>'+
+         '<p class="said">I also think it wants <em>a strong writer\u2019s voice</em>, because <em>the lecturer said so and it was rewarded in Assessment 1</em>.</p>'+
+         '</div></details>';
+    } else { return summary(); }
+
+    h+='<div class="nav">'+(i>0?'<button type="button" class="btn ghost" data-go="'+(i-1)+'">Back</button>':'')+
+       '<button type="button" class="btn" data-go="'+(i+1)+'">'+(i===2?"See everything together":"Next")+'</button>'+
+       '<span class="spacer"></span><button type="button" class="btn quiet" id="reset">Start again</button></div>';
+    return h;
+  }
+
+  function sentence(){
+    if(!F.verbs.trim()) return null;
+    var s="So you have to "+F.verbs.trim().replace(/\.$/,"");
+    if(F.scope.trim()) s+=" "+F.scope.trim().replace(/\.$/,"");
+    if(F.sources.trim()) s+=", using "+F.sources.trim().replace(/\.$/,"");
+    var form="";
+    if(F.type.trim()&&F.length.trim()) form=" in a "+F.type.trim()+" of "+F.length.trim();
+    else if(F.type.trim()) form=" in a "+F.type.trim();
+    else if(F.length.trim()) form=", in "+F.length.trim();
+    return s+form+".";
+  }
+  function missingForm(){
+    var m=[];
+    if(!F.type.trim()) m.push("what type of thing this is");
+    if(!F.length.trim()) m.push("how long it should be");
+    if(!F.scope.trim()) m.push("who or what it is about");
+    if(!F.sources.trim()) m.push("what sources you need");
+    return m;
+  }
+  function toFind(){
+    var out=[],map={type:"what type of thing this is",length:"how long it should be",
+      scope:"who or what it is about, or where it applies",sources:"what sources or evidence you need"};
+    for(var k in map) if(/not stated/i.test(F[k])) out.push(map[k]);
+    return out;
+  }
+
+  function summary(){
+    var s=sentence(), h="";
+    h+='<p class="lead">This is everything you noticed, together. Reading it as a whole often shows something the separate boxes did not. Click anything to change it.</p>';
+    if(s){
+      h+='<div class="sent">'+esc(s);
+      var m=missingForm();
+      if(m.length) h+='<span class="miss">Not yet said: '+esc(m.join(", "))+'.</span>';
+      h+='</div>';
+    } else {
+      h+='<div class="sent" style="font-size:16px;color:#64748b">There is no sentence yet, because the instruction words are blank. That is the one to go back for.<span class="miss">Step 1, the instruction words.</span></div>';
+    }
+    var rows=[
+      ["Type and length",(F.type+(F.length?" of "+F.length:"")).trim(),0],
+      ["Instruction words",F.verbs,0],
+      ["Who or what, and where or when",F.scope,0],
+      ["Sources or evidence",F.sources,0],
+      ["Words that come up most",F.words,1],
+      ["Top band against the middle",F.bands,1],
+      ["I still do not know",F.unsure,2]
+    ];
+    if(F.also.trim()) rows.push(["I also think it wants",F.also+(F.alsowhy.trim()?", because "+F.alsowhy:""),2]);
+    for(var i=0;i<rows.length;i++){
+      var v=rows[i][1].trim();
+      h+='<div class="ans"><button type="button" data-go="'+rows[i][2]+'"><span class="edit">edit</span>'+
+         '<span class="k">'+esc(rows[i][0])+'</span><span class="v'+(v?'':' empty')+'">'+
+         (v?esc(v):"not answered")+'</span></button></div>';
+    }
+    var tf=toFind();
+    if(tf.length){
+      h+='<div class="todo"><p>THINGS TO FIND OUT</p><ul>';
+      for(var j=0;j<tf.length;j++) h+='<li>'+esc(tf[j])+'</li>';
+      h+='</ul></div>';
+    }
+    h+='<div class="nav"><button type="button" class="btn" id="copyagent">Copy for the chat</button>'+
+       '<button type="button" class="btn ghost" id="copyplain">Copy just my answers</button>'+
+       '<button type="button" class="btn ghost" id="dl">Download</button></div><div id="copymsg"></div>';
+    h+='<p class="note">Copy for the chat adds a short opening message, so you can paste it straight in and it knows what you want from it.</p>';
+    h+='<div class="ntc" style="margin-top:14px"><strong>These three questions work on every assessment you get,</strong> and they get quicker each time. What you end up with also makes the next decisions easier: which sources are worth reading, how to structure it, what to do first.</div>';
+    h+='<div class="nav"><button type="button" class="btn ghost" data-go="2">Back</button><span class="spacer"></span>'+
+       '<button type="button" class="btn quiet" id="reset">Start again</button></div>';
+    return h;
+  }
+
+  function plain(){
+    var L=[], s=sentence();
+    if(s){ L.push(s); }
+    else {
+      if(F.type.trim()||F.length.trim()) L.push("Type and length: "+F.type.trim()+(F.length.trim()?", "+F.length.trim():""));
+      if(F.verbs.trim()) L.push("Instruction words: "+F.verbs.trim());
+      if(F.scope.trim()) L.push("Who or what, and where or when: "+F.scope.trim());
+      if(F.sources.trim()) L.push("Sources or evidence: "+F.sources.trim());
+    }
+    if(F.words.trim()) L.push("Words that come up most in the criteria: "+F.words.trim());
+    if(F.bands.trim()) L.push("Top band against the middle: "+F.bands.trim());
+    if(F.unsure.trim()) L.push("I still do not know: "+F.unsure.trim());
+    if(F.also.trim()) L.push("I also think it wants: "+F.also.trim()+(F.alsowhy.trim()?", because "+F.alsowhy.trim():""));
+    var tf=toFind();
+    if(tf.length) L.push("Still to find out: "+tf.join("; "));
+    return L.join("\n");
+  }
+  function wrapped(){
+    return "Here is what I noticed about my assessment.\n\n"+plain()+
+      "\n\nTell me what I have missed, what this task type actually requires, and what the criteria are rewarding.";
+  }
+
+  function copy(text,label){
+    var m=$("copymsg");
+    function ok(){if(m)m.innerHTML='<p class="flag">'+label+' copied.</p>';say(label+" copied.");}
+    function bad(){if(m)m.innerHTML='<p class="flag">Could not copy automatically. Use Download, or select the text above.</p>';say("Copy failed.");}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok,function(){legacy(text)?ok():bad();});
+    } else {legacy(text)?ok():bad();}
+  }
+  function legacy(t){try{var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");
+    a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();
+    var k=document.execCommand("copy");document.body.removeChild(a);return k;}catch(e){return false;}}
+
+  function grow(el){el.style.height="auto";el.style.height=(el.scrollHeight+2)+"px";}
+
+  function render(){
+    var s=STEPS[cur];
+    $("ptitle").innerHTML=(cur<3?'<span style="color:'+ACC[cur]+'">'+(cur+1)+'.</span> ':'')+esc(s.title);
+    $("psub").textContent=s.sub;
+    $("panel").style.borderTopColor=(cur<3?ACC[cur]:"#0f172a");
+    $("pbody").innerHTML=body(cur);
+    renderProg();
+    var ins=$("pbody").querySelectorAll("input.blank, textarea.blanka");
+    for(var i=0;i<ins.length;i++){(function(el){
+      if(F[el.id]!==undefined) el.value=F[el.id];
+      if(el.tagName==="TEXTAREA") grow(el);
+      el.addEventListener("input",function(){F[el.id]=el.value;save();
+        if(el.tagName==="TEXTAREA")grow(el);renderProg();});
+    })(ins[i]);}
+    say(cur<3?("Step "+(cur+1)+" of 3. "+s.title):"Everything you noticed, together.");
+    if(cur===3){
+      $("copyagent").addEventListener("click",function(){copy(wrapped(),"Message for the chat");});
+      $("copyplain").addEventListener("click",function(){copy(plain(),"Your answers");});
+      $("dl").addEventListener("click",function(){
+        var b=new Blob([plain()+"\n"],{type:"text/plain;charset=utf-8"});
+        var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="my-assessment-task.txt";
+        document.body.appendChild(a);a.click();document.body.removeChild(a);
+        setTimeout(function(){URL.revokeObjectURL(a.href);},2000);say("Downloaded.");});
+    }
+  }
+
+  document.addEventListener("click",function(e){
+    var g=e.target.closest?e.target.closest("[data-go]"):null;
+    if(g){var n=parseInt(g.getAttribute("data-go"),10);if(n>=0&&n<STEPS.length){cur=n;render();
+      window.scrollTo&&window.scrollTo(0,0);}return;}
+    if(e.target.id==="reset"&&window.confirm("Clear everything and start again?")){
+      for(var k in F)F[k]="";save();cur=0;render();say("Cleared.");}
+  });
+
+  load();render();
+})();
+</script>
+</body>
+</html>
